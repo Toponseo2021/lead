@@ -1,0 +1,80 @@
+{
+  "projectName": "S NEW ROOF - Lead Generation Campaign",
+  "version": "1.0.0",
+  "description": "Professional roofing lead generation campaign manager for Orange County and Los Angeles County, CA",
+  "technologies": {
+    "frontend": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "shadcn/ui"],
+    "backend": ["Next.js API Routes", "Prisma ORM", "SQLite"],
+    "ai": ["Z-AI SDK", "OpenRouter"],
+    "testing": ["Playwright", "Vitest"]
+  },
+  "features": [
+    {
+      "name": "Dashboard",
+      "description": "Overview of lead statistics, monthly goals, category distribution, and recent leads",
+      "priority": "high"
+    },
+    {
+      "name": "Lead Management",
+      "description": "CRUD operations for leads with filtering, search, and status tracking",
+      "priority": "high"
+    },
+    {
+      "name": "Lead Generation",
+      "description": "AI-powered lead generation using Z-AI web search",
+      "priority": "high"
+    },
+    {
+      "name": "Instagram Lead Discovery",
+      "description": "Find real Instagram profiles for businesses in target locations",
+      "priority": "high"
+    },
+    {
+      "name": "AI Assistant",
+      "description": "Lead analysis, email generation, and market analysis",
+      "priority": "medium"
+    },
+    {
+      "name": "Geo Intelligence",
+      "description": "OpenStreetMap integration for location-based lead discovery",
+      "priority": "medium"
+    },
+    {
+      "name": "Apify Actor Management",
+      "description": "Create and manage Apify actors with AI code generation",
+      "priority": "medium"
+    },
+    {
+      "name": "Download Center",
+      "description": "Professional branded exports in CSV, JSON, and HTML formats",
+      "priority": "high"
+    }
+  ],
+  "targetLocations": [
+    {
+      "county": "Orange County",
+      "cities": ["Fullerton", "Anaheim", "Brea", "Placentia", "Yorba Linda", "La Habra", "Buena Park", "Orange", "Stanton", "Cypress", "Villa Park"],
+      "zipCodes": 38
+    },
+    {
+      "county": "Los Angeles County",
+      "cities": ["La Mirada", "Whittier", "Santa Fe Springs", "Norwalk", "Cerritos", "Hacienda Heights", "Rowland Heights", "Diamond Bar"],
+      "zipCodes": 19
+    }
+  ],
+  "testEnvironments": {
+    "development": "http://localhost:3000",
+    "staging": "https://staging.snewroof.com",
+    "production": "https://snewroof.com"
+  },
+  "testUserRoles": [
+    {
+      "role": "admin",
+      "description": "Full access to all features"
+    },
+    {
+      "role": "user",
+      "description": "Standard lead management access"
+    }
+  ]
+}
