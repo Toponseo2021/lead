@@ -1,0 +1,110 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Lead Categories - Priority 1, 2, or 3
+model LeadCategory {
+  id          String   @id @default(cuid())
+  name        String
+  searchQuery String
+  priority    Int      // 1, 2, or 3
+  value       Int      // 1, 2, or 3 stars
+  emailFocus  String
+  color       String   @default("#64748b")
+  leads       Lead[]
+  templates   EmailTemplate[]
+  monthlyGoals MonthlyGoal[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Target Locations - ZIP Codes
+model TargetLocation {
+  id           String   @id @default(cuid())
+  zipCode      String   @unique
+  city         String
+  area         String   // Affluent, High-Volume, Growing
+  description  String?
+  leads        Lead[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// Individual Leads
+model Lead {
+  id           String      @id @default(cuid())
+  businessName String
+  contactName  String?
+  email        String
+  phone        String?
+  address      String?
+  website      String?
+  notes        String?
+  score        Int         @default(0)  // AI-scored lead quality
+  status       LeadStatus  @default(PENDING)
+  categoryId   String
+  category     LeadCategory @relation(fields: [categoryId], references: [id])
+  locationId   String?
+  location     TargetLocation? @relation(fields: [locationId], references: [id])
+  emails       SentEmail[]
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+enum LeadStatus {
+  PENDING
+  CONTACTED
+  RESPONDED
+  PARTNERED
+  DECLINED
+}
+
+// Email Templates
+model EmailTemplate {
+  id          String   @id @default(cuid())
+  name        String
+  subject     String
+  body        String
+  categoryId  String
+  category    LeadCategory @relation(fields: [categoryId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Sent Email Records
+model SentEmail {
+  id         String   @id @default(cuid())
+  leadId     String
+  lead       Lead     @relation(fields: [leadId], references: [id])
+  templateId String?
+  subject    String
+  body       String
+  sentAt     DateTime @default(now())
+  openedAt   DateTime?
+  respondedAt DateTime?
+}
+
+// Monthly Goals
+model MonthlyGoal {
+  id              String   @id @default(cuid())
+  categoryId      String
+  category        LeadCategory @relation(fields: [categoryId], references: [id])
+  month           Int      // 1-12
+  year            Int
+  contactGoal     Int
+  partnershipGoal Int
+  contactsMade    Int      @default(0)
+  partnershipsWon Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([categoryId, month, year])
+}
